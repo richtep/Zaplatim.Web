@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ceník | Zaplatím – Mobilní terminál, QR platby a EET 2.0</title>
-  <meta name="description" content="Přehledný ceník mobilní pokladny Zaplatím: tarify MINI, MIDI, MAXI od 149 Kč měsíčně, sezónní garance Zavřeno = 0 Kč a Enterprise řešení pro 11+ terminálů." />
+  <meta name="description" content="Přehledný ceník a kalkulátor mobilní pokladny Zaplatím: od 107 Kč měsíčně za první terminál + 45 Kč (ročně -10 %) za každý další. Leden 2027 zdarma, žádné provize navíc z karet a hotovosti, garance Zavřeno = 0 Kč." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B192C'/%3E%3Crect x='13' y='13' width='26' height='38' rx='6' stroke='%23ffffff' stroke-width='4' fill='none'/%3E%3Cpath d='M20 33l5 5 9-10' stroke='%2310B981' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M45 24a12 12 0 0 1 0 16' stroke='%2310B981' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M52 19a20 20 0 0 1 0 26' stroke='%2334D399' stroke-width='3.5' stroke-linecap='round' fill='none' opacity='0.8'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -54,7 +54,7 @@
 
     .container {
       width: 100%;
-      max-width: 1160px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -115,10 +115,10 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 13px 22px;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
       cursor: pointer;
       border: 1px solid transparent;
@@ -165,20 +165,7 @@
 
     .hero-header {
       text-align: center;
-      padding: 64px 0 36px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--emerald-dark);
-      background: var(--emerald-soft);
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
+      padding: 52px 0 28px;
     }
 
     .hero-header h1 {
@@ -190,10 +177,71 @@
     }
 
     .hero-header p {
-      max-width: 660px;
-      margin: 0 auto 28px;
+      max-width: 680px;
+      margin: 0 auto 24px;
       color: var(--ink-muted);
-      font-size: 1.06rem;
+      font-size: 1.05rem;
+    }
+
+    .promo-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 0 auto 28px;
+      text-align: left;
+    }
+
+    .promo-pill {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .promo-pill.highlight {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+
+    .promo-dot {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .promo-pill.highlight .promo-dot {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .promo-pill strong {
+      display: block;
+      font-size: 0.93rem;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .promo-pill span {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      line-height: 1.38;
+    }
+
+    .promo-pill span + span {
+      margin-top: 8px;
     }
 
     .billing-toggle {
@@ -212,7 +260,7 @@
       background: transparent;
       color: var(--ink-muted);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       font-weight: 600;
       padding: 9px 18px;
       border-radius: 10px;
@@ -237,114 +285,217 @@
       border-radius: 999px;
     }
 
-    .pricing-grid {
+    .vat-note-inline {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    /* Main calculator + Enterprise 2-col layout */
+    .pricing-main {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      margin: 24px 0 32px;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 22px;
+      margin: 24px 0 22px;
       align-items: stretch;
     }
 
-    .plan-card {
+    .calc-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--emerald);
       border-radius: var(--radius-lg);
-      padding: 28px 24px;
-      box-shadow: var(--shadow-sm);
+      padding: 32px 30px;
+      box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
-      position: relative;
+      gap: 22px;
     }
 
-    .plan-card.featured {
-      border: 2px solid var(--emerald);
-      box-shadow: var(--shadow-lg);
+    .calc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .plan-card.enterprise {
-      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
-      color: #ffffff;
-      border-color: var(--navy-mid);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .plan-badge {
-      position: absolute;
-      top: -12px;
-      left: 24px;
-      background: var(--emerald);
-      color: #ffffff;
-      font-size: 0.74rem;
+    .calc-label {
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
       text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .plan-name {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--navy);
+      letter-spacing: 0.05em;
+      color: var(--emerald-dark);
       margin-bottom: 4px;
     }
 
-    .plan-card.enterprise .plan-name {
+    .calc-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .device-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 10px;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--navy);
+      background: var(--bg);
+    }
+
+    .device-count-display {
+      min-width: 96px;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .device-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .device-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--emerald);
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.45);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .device-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+    }
+
+    .device-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--emerald);
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.45);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .preset-chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
       color: #ffffff;
     }
 
-    .plan-devices {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--ink-soft);
-      margin-bottom: 20px;
+    .calc-result-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: center;
     }
 
-    .plan-card.enterprise .plan-devices {
-      color: #94a3b8;
-    }
-
-    .plan-price-wrap {
-      padding: 18px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
-    }
-
-    .plan-card.enterprise .plan-price-wrap {
-      border-color: rgba(255, 255, 255, 0.14);
-    }
-
-    .plan-price {
-      font-size: 2rem;
+    .price-main {
+      font-size: clamp(2rem, 3.5vw, 2.6rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--navy);
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
-    .plan-card.enterprise .plan-price {
-      color: #ffffff;
-      font-size: 1.65rem;
-    }
-
-    .plan-price span {
-      font-size: 0.95rem;
+    .price-main span {
+      font-size: 1rem;
       font-weight: 500;
       color: var(--ink-soft);
     }
 
-    .plan-subprice {
+    .price-sub {
       margin-top: 6px;
-      font-size: 0.85rem;
-      color: var(--emerald-dark);
+      font-size: 0.88rem;
       font-weight: 600;
-      min-height: 22px;
+      color: var(--emerald-dark);
     }
 
-    .plan-card.enterprise .plan-subprice {
-      color: #6ee7b7;
+    .price-breakdown {
+      border-left: 1px solid var(--border);
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .price-breakdown strong {
+      color: var(--navy);
+    }
+
+    .formula-line {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
     }
 
     .plan-features {
@@ -352,14 +503,9 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 24px;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: var(--ink-muted);
       flex: 1;
-    }
-
-    .plan-card.enterprise .plan-features {
-      color: #cbd5e1;
     }
 
     .plan-features li {
@@ -376,8 +522,71 @@
       color: var(--emerald);
     }
 
+    .enterprise-card {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .enterprise-card .plan-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .enterprise-card .plan-devices {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .enterprise-price-wrap {
+      padding: 18px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .enterprise-price {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .enterprise-sub {
+      margin-top: 6px;
+      font-size: 0.86rem;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .enterprise-card .plan-features {
+      color: #cbd5e1;
+    }
+
     .plan-cta {
       width: 100%;
+    }
+
+    .qr-clarify-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .qr-clarify-box strong {
+      color: var(--navy);
     }
 
     .seasonal-box {
@@ -388,7 +597,7 @@
       display: flex;
       align-items: flex-start;
       gap: 16px;
-      margin-bottom: 56px;
+      margin-bottom: 52px;
     }
 
     .seasonal-icon {
@@ -416,7 +625,7 @@
     }
 
     .section {
-      padding: 20px 0 56px;
+      padding: 20px 0 52px;
     }
 
     .section-title {
@@ -446,7 +655,7 @@
       align-items: flex-start;
       gap: 10px;
       color: var(--ink-muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .benefits-grid {
@@ -554,9 +763,12 @@
       gap: 18px;
     }
 
-    @media (max-width: 1024px) {
-      .pricing-grid {
-        grid-template-columns: repeat(2, 1fr);
+    @media (max-width: 960px) {
+      .pricing-main {
+        grid-template-columns: 1fr;
+      }
+      .promo-strip {
+        grid-template-columns: 1fr;
       }
       .benefits-grid {
         grid-template-columns: 1fr;
@@ -567,8 +779,18 @@
       .nav-links {
         display: none;
       }
-      .pricing-grid {
+      .calc-card {
+        padding: 24px 18px;
+      }
+      .calc-result-box {
         grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .price-breakdown {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding-left: 0;
+        padding-top: 14px;
       }
       .included-grid {
         grid-template-columns: 1fr;
@@ -610,138 +832,141 @@
   <main>
     <div class="container">
       <section class="hero-header">
-        <div class="eyebrow">Ceník služby Zaplatím</div>
-        <h1>Jednoduché tarify bez drahého hardwaru</h1>
+        <h1>Jednoduchá cena podle počtu terminálů</h1>
         <p>
-          Stačí váš Android telefon s NFC. V ceně každého tarifu máte pokladnu, QR terminál s okamžitým ověřením plateb, propojení s karetním terminálem v mobilu i offline EET&nbsp;2.0.
+          Stačí váš Android telefon s NFC. V ceně máte pokladnu, propojení s karetním terminálem v mobilu (KB SmartPay PayPhone, Comgate), ověřené QR platby i offline EET&nbsp;2.0.
         </p>
 
+        <div class="promo-strip" aria-label="Klíčové garance">
+          <div class="promo-pill highlight">
+            <div class="promo-dot" aria-hidden="true">0 Kč</div>
+            <div>
+              <strong>Leden 2027 ZDARMA</strong>
+              <span>Začněte zkoušet už nyní bez závazku. První faktura až za únor 2027.</span>
+            </div>
+          </div>
+          <div class="promo-pill">
+            <div class="promo-dot" aria-hidden="true">0 %</div>
+            <div>
+              <strong>Žádná provize navíc pro nás z karet ani hotovosti</strong>
+              <span>Za platby přes PayPhone, v hotovosti ani za pasivní QR s ručním ověřením platby nám nic neplatíte.</span>
+              <span>Neomezujeme ani počet účtenek měsíčně.</span>
+            </div>
+          </div>
+          <div class="promo-pill">
+            <div class="promo-dot" aria-hidden="true">5 tis.</div>
+            <div>
+              <strong>Sleva na dani až 5&nbsp;000&nbsp;Kč pro OSVČ</strong>
+              <span>Fyzické osoby si mohou na zavedení EET&nbsp;2.0 uplatnit jednorázovou slevu na dani.</span>
+            </div>
+          </div>
+        </div>
+
         <div class="billing-toggle" role="group" aria-label="Frekvence platby">
-          <button type="button" class="billing-btn active" data-billing="monthly">Měsíčně (bez závazku)</button>
-          <button type="button" class="billing-btn" data-billing="yearly">
-            Ročně <span class="save-pill">ušetříte ~10 %</span>
+          <button type="button" class="billing-btn" data-billing="monthly">Měsíčně (bez závazku)</button>
+          <button type="button" class="billing-btn active" data-billing="yearly">
+            Ročně <span class="save-pill">ušetříte 10 %</span>
           </button>
         </div>
+        <div class="vat-note-inline">Nejsme plátci DPH – uvedené ceny jsou pro vás konečné, bez dalšího navýšení.</div>
       </section>
 
-      <section class="pricing-grid" aria-label="Tarify">
-        <!-- MINI -->
-        <article class="plan-card">
-          <div class="plan-name">MINI</div>
-          <div class="plan-devices">1 terminál (mobil)</div>
-          <div class="plan-price-wrap">
-            <div class="plan-price" data-monthly="165 Kč" data-yearly="149 Kč">165 Kč <span>/ měs.</span></div>
-            <div class="plan-subprice" data-monthly-sub="Při roční platbě 149 Kč / měs. (1 788 Kč / rok)" data-yearly-sub="Fakturace ročně: 1 788 Kč / rok (ušetříte 192 Kč)">Při roční platbě 149 Kč / měs. (1 788 Kč / rok)</div>
-          </div>
-          <ul class="plan-features">
-            <li>
-              <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span><strong>30 000 Kč / měsíc</strong> ověřených QR plateb v ceně</span>
-            </li>
-            <li>
-              <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Nad limit pouze <strong>0,46 %</strong> bez dalších poplatků</span>
-            </li>
-            <li>
-              <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>SoftPOS karetní terminál + offline EET&nbsp;2.0</span>
-            </li>
-            <li>
-              <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Garance <strong>Zavřeno = 0 Kč</strong> (u měsíční platby)</span>
-            </li>
-          </ul>
-          <a href="#kontakt-cenik" class="btn btn-outline plan-cta">Vybrat MINI</a>
-        </article>
+      <!-- Interaktivní kalkulátor (1–50 terminálů) + Enterprise (50+) -->
+      <section class="pricing-main" aria-label="Kalkulátor ceny a Enterprise">
+        <article class="calc-card">
+          <div class="calc-top">
+            <div>
+              <div class="calc-label">Standardní provoz</div>
+              <h2 class="calc-title">Kolik terminálů (mobilů) budete používat?</h2>
+            </div>
 
-        <!-- MIDI -->
-        <article class="plan-card featured">
-          <span class="plan-badge">Nejoblíbenější</span>
-          <div class="plan-name">MIDI</div>
-          <div class="plan-devices">2–5 terminálů (mobilů)</div>
-          <div class="plan-price-wrap">
-            <div class="plan-price" data-monthly="370 Kč" data-yearly="330 Kč">370 Kč <span>/ měs.</span></div>
-            <div class="plan-subprice" data-monthly-sub="Při roční platbě 330 Kč / měs. (3 960 Kč / rok)" data-yearly-sub="Fakturace ročně: 3 960 Kč / rok (ušetříte 480 Kč)">Při roční platbě 330 Kč / měs. (3 960 Kč / rok)</div>
+            <div class="device-counter" aria-label="Počet terminálů">
+              <button type="button" class="step-btn" id="btn-minus" aria-label="Ubrat terminál">−</button>
+              <div class="device-count-display" id="device-count-text">1 terminál</div>
+              <button type="button" class="step-btn" id="btn-plus" aria-label="Přidat terminál">+</button>
+            </div>
           </div>
-          <ul class="plan-features">
-            <li>
-              <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span><strong>80 000 Kč / měsíc</strong> ověřených QR plateb v ceně</span>
-            </li>
-            <li>
-              <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Nad limit pouze <strong>0,46 %</strong> bez dalších poplatků</span>
-            </li>
-            <li>
-              <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>SoftPOS karetní terminál + offline EET&nbsp;2.0</span>
-            </li>
-            <li>
-              <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Garance <strong>Zavřeno = 0 Kč</strong> (u měsíční platby)</span>
-            </li>
-          </ul>
-          <a href="#kontakt-cenik" class="btn btn-emerald plan-cta">Vybrat MIDI</a>
-        </article>
 
-        <!-- MAXI -->
-        <article class="plan-card">
-          <div class="plan-name">MAXI</div>
-          <div class="plan-devices">6–10 terminálů (mobilů)</div>
-          <div class="plan-price-wrap">
-            <div class="plan-price" data-monthly="460 Kč" data-yearly="415 Kč">460 Kč <span>/ měs.</span></div>
-            <div class="plan-subprice" data-monthly-sub="Při roční platbě 415 Kč / měs. (4 980 Kč / rok)" data-yearly-sub="Fakturace ročně: 4 980 Kč / rok (ušetříte 540 Kč)">Při roční platbě 415 Kč / měs. (4 980 Kč / rok)</div>
+          <div class="slider-wrap">
+            <input type="range" id="device-slider" class="device-slider" min="1" max="50" value="1" aria-label="Počet terminálů" />
+            <div class="preset-row" role="group" aria-label="Rychlá volba počtu terminálů">
+              <button type="button" class="preset-chip active" data-count="1">1 terminál</button>
+              <button type="button" class="preset-chip" data-count="2">2 terminály</button>
+              <button type="button" class="preset-chip" data-count="5">5 terminálů</button>
+              <button type="button" class="preset-chip" data-count="10">10 terminálů</button>
+              <button type="button" class="preset-chip" data-count="20">20 terminálů</button>
+              <button type="button" class="preset-chip" data-count="50">50 terminálů</button>
+            </div>
           </div>
+
+          <div class="calc-result-box">
+            <div>
+              <div class="price-main" id="calc-price">107&nbsp;Kč <span>/ měs.</span></div>
+              <div class="price-sub" id="calc-subprice">Roční fakturace: 1&nbsp;284&nbsp;Kč / rok (ušetříte 144&nbsp;Kč)</div>
+            </div>
+            <div class="price-breakdown">
+              <div>Cena v přepočtu na 1 terminál: <strong id="calc-per-device">107&nbsp;Kč / měs.</strong></div>
+              <div>Automaticky ověřené QR v ceně: <strong id="calc-qr-limit">23&nbsp;000&nbsp;Kč / měs.*</strong></div>
+              <div class="formula-line" id="calc-formula">Při roční platbě sleva 10 % ze základu 119 Kč + 45 Kč za každý další terminál</div>
+            </div>
+          </div>
+
           <ul class="plan-features">
             <li>
               <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span><strong>100 000 Kč / měsíc</strong> ověřených QR plateb v ceně</span>
+              <span><strong>Platby kartou (KB SmartPay PayPhone, Comgate), hotovost i QR s ručním ověřením platby</strong> bez našich provizí a bez limitu obratu</span>
             </li>
             <li>
               <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Nad limit pouze <strong>0,46 %</strong> bez dalších poplatků</span>
+              <span><strong>Offline EET&nbsp;2.0</strong>, storno EET, podpora více evidenčních jednotek i měsíční/roční CSV export pro účetní</span>
             </li>
             <li>
               <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>SoftPOS karetní terminál + offline EET&nbsp;2.0</span>
-            </li>
-            <li>
-              <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Garance <strong>Zavřeno = 0 Kč</strong> (u měsíční platby)</span>
+              <span>Garance <strong>Zavřeno = 0 Kč</strong> (u měsíční platby) a e-mailová podpora (pro 11+ terminálů přes 1–2 určené kontaktní osoby)</span>
             </li>
           </ul>
-          <a href="#kontakt-cenik" class="btn btn-outline plan-cta">Vybrat MAXI</a>
+
+          <a href="/#registrace" class="btn btn-emerald plan-cta">Vyzkoušet zdarma (leden 2027 za 0 Kč)</a>
         </article>
 
         <!-- ENTERPRISE -->
-        <article class="plan-card enterprise">
-          <div class="plan-name">ENTERPRISE</div>
-          <div class="plan-devices">11 a více terminálů</div>
-          <div class="plan-price-wrap">
-            <div class="plan-price">Individuálně</div>
-            <div class="plan-subprice">Řešení na míru pro větší provozy</div>
+        <article class="enterprise-card">
+          <div>
+            <div class="plan-name">ENTERPRISE</div>
+            <div class="plan-devices">50+ terminálů, vyhrazené SLA nebo vývoj na míru</div>
           </div>
+
+          <div class="enterprise-price-wrap">
+            <div class="enterprise-price">Individuálně</div>
+            <div class="enterprise-sub">Řešení na míru pro větší firmy a flotily</div>
+          </div>
+
           <ul class="plan-features">
             <li>
               <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Hromadná správa terminálů, provozoven a EET&nbsp;2.0</span>
+              <span>Centrální správa desítek terminálů, provozoven a EET&nbsp;2.0</span>
             </li>
             <li>
               <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Individuální limity a podmínky pro QR platby</span>
+              <span>Individuální SLA, servisní podmínky a napojení na firemní účetnictví / ERP</span>
             </li>
             <li>
               <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Asistence s hromadným nasazením SoftPOS</span>
+              <span>Asistence s hromadným nasazením SoftPOS v terénu</span>
             </li>
             <li>
               <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Pro enterprise řešení nás prosím kontaktujte</span>
+              <span>Nadstandardní školení či individuální zásahy i pro menší týmy: 1&nbsp;400&nbsp;Kč / hod.</span>
             </li>
           </ul>
+
           <a href="#kontakt-cenik" class="btn btn-emerald plan-cta">Kontaktujte nás</a>
         </article>
       </section>
+
+      <div class="qr-clarify-box">
+        <strong>* Jak fungují limity a poplatky:</strong> Karetní transakční poplatky platíte vždy přímo svému poskytovateli terminálu (např. KB SmartPay či Comgate) dle vaší smlouvy — <strong>z karet, hotovosti ani z QR s ručním ověřením platby vám nebereme nic</strong>. Uvedený měsíční limit v kalkulátoru a sazba <strong>0,46 % nad limit</strong> se vztahují výhradně na automaticky bankou ověřované QR platby přes náš QR terminál.
+      </div>
 
       <!-- Sezónní garance -->
       <section class="seasonal-box" aria-label="Garance pro sezónní provozy">
@@ -756,32 +981,32 @@
 
       <!-- Co je v ceně -->
       <section class="section">
-        <h2 class="section-title">Co je zahrnuto v ceně každého tarifu</h2>
+        <h2 class="section-title">Co je zahrnuto v ceně</h2>
         <div class="included-card">
           <ul class="included-grid">
             <li>
               <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span><strong>1 až 10 platebních míst</strong> – terminálů a pokladen přímo v mobilu (pro více zařízení tarif Enterprise)</span>
+              <span><strong>1 až 50 platebních míst</strong> – terminálů a pokladen přímo v mobilu (pro 50+ zařízení tarif Enterprise)</span>
             </li>
             <li>
               <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span><strong>QR terminál s ověřením okamžité platby</strong> do měsíčního limitu tarifu (30&nbsp;000 / 80&nbsp;000 / 100&nbsp;000&nbsp;Kč) v ceně</span>
+              <span><strong>Automatický QR terminál</strong> s ověřením okamžité platby v předplaceném limitu + <strong>QR s ručním ověřením platby</strong> pro jakoukoli českou banku bez limitu</span>
             </li>
             <li>
               <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Nad uvedený měsíční limit pouze <strong>0,46 %</strong> bez dalších poplatků, minimální částky za transakci apod.</span>
+              <span>Nad limit automaticky ověřovaných QR plateb pouze <strong>0,46 %</strong> bez dalších poplatků a bez minimální částky za transakci</span>
             </li>
             <li>
               <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span><strong>EET&nbsp;2.0 registrace</strong> všech typů plateb (hotovost, QR, karta)</span>
+              <span><strong>EET&nbsp;2.0 registrace i storno EET</strong> pro všechny typy plateb (hotovost, QR, karta) + podpora více evidenčních jednotek</span>
             </li>
             <li>
               <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span><strong>Offline EET</strong> hotovostních plateb i při výpadku internetu se šifrovanou frontou</span>
+              <span><strong>Offline EET</strong> i při výpadku internetu se šifrovanou frontou a automatickým odesláním do 48 hodin</span>
             </li>
             <li>
               <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              <span><strong>Elektronické i tištěné účtenky</strong> – QR na displeji, e-mail, sdílení i tisk na kapesní tiskárně</span>
+              <span><strong>Elektronické účtenky &amp; CSV export</strong> – QR na displeji, e-mail, tisk i měsíční/roční uzávěrka pro účetní</span>
             </li>
           </ul>
         </div>
@@ -795,7 +1020,7 @@
             <span class="benefit-num">1</span>
             <h3>Úspora za pronájem a obsluhu terminálů</h3>
             <p>
-              Ušetříte paušální náklady za pronájem hardwarových terminálů a náklady na jejich obsluhu a údržbu. Poplatky za platbu kartou nadále platíte stávajícímu poskytovateli terminálu.
+              Ušetříte paušální náklady za pronájem hardwarových terminálů a náklady na jejich obsluhu a údržbu. S aplikací PayPhone od KB SmartPay či Comgate přijímáte karty přímo na mobilu s automatickým zápisem do EET&nbsp;2.0.
             </p>
           </article>
 
@@ -803,7 +1028,7 @@
             <span class="benefit-num">2</span>
             <h3>Unikátní ověření dostupnosti okamžité QR platby v reálném čase</h3>
             <p>
-              Významná úspora spočívá ve využití našich QR plateb namísto plateb kartou. Jako jediní na trhu nabízíme ověření dostupnosti okamžité platby z banky plátce v reálném čase – minimalizujete tak riziko, že banka připíše částku až následující pracovní den.
+              Jako jediní na trhu nabízíme ověření dostupnosti okamžité platby z banky plátce v reálném čase – minimalizujete tak riziko, že banka připíše částku až následující pracovní den.
             </p>
           </article>
 
@@ -820,9 +1045,9 @@
       <!-- Kontakt CTA -->
       <section id="kontakt-cenik" class="contact-banner">
         <div>
-          <h2>Potřebujete poradit s výběrem tarifu nebo Enterprise řešením?</h2>
+          <h2>Potřebujete poradit s výběrem nebo nasazením?</h2>
           <p>
-            Pomůžeme vám s výběrem tarifu i osobním nasazením ve vaší provozovně. Napište nám – ozveme se obratem.
+            Pomůžeme vám s nastavením EET&nbsp;2.0 i propojením s KB SmartPay PayPhone či Comgate. Napište nám – ozveme se obratem.
           </p>
         </div>
         <div class="contact-actions">
@@ -848,26 +1073,102 @@
 
   <script>
     (function () {
-      const buttons = document.querySelectorAll('.billing-btn');
-      const prices = document.querySelectorAll('.plan-price[data-monthly]');
-      const subs = document.querySelectorAll('.plan-subprice[data-monthly-sub]');
+      const BASE_MONTHLY = 119;
+      const EXTRA_MONTHLY = 45;
+      const YEARLY_DISCOUNT = 0.90; // 10 % sleva při roční platbě
+      const QR_RATE = 0.0046;
 
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const mode = btn.getAttribute('data-billing');
-          buttons.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
+      let billingMode = 'yearly';
+      let deviceCount = 1;
 
-          prices.forEach(function (el) {
-            const val = el.getAttribute(mode === 'yearly' ? 'data-yearly' : 'data-monthly');
-            el.innerHTML = val + ' <span>/ měs.</span>';
-          });
+      const slider = document.getElementById('device-slider');
+      const btnMinus = document.getElementById('btn-minus');
+      const btnPlus = document.getElementById('btn-plus');
+      const countText = document.getElementById('device-count-text');
+      const priceEl = document.getElementById('calc-price');
+      const subEl = document.getElementById('calc-subprice');
+      const perDeviceEl = document.getElementById('calc-per-device');
+      const qrLimitEl = document.getElementById('calc-qr-limit');
+      const formulaEl = document.getElementById('calc-formula');
+      const billingButtons = document.querySelectorAll('.billing-btn');
+      const presetChips = document.querySelectorAll('.preset-chip');
 
-          subs.forEach(function (el) {
-            el.textContent = el.getAttribute(mode === 'yearly' ? 'data-yearly-sub' : 'data-monthly-sub');
-          });
+      function fmtKc(num) {
+        return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0Kč';
+      }
+
+      function pluralDevice(n) {
+        if (n === 1) return '1 terminál';
+        if (n >= 2 && n <= 4) return n + ' terminály';
+        return n + ' terminálů';
+      }
+
+      function render() {
+        const monthlyTotal = BASE_MONTHLY + (deviceCount - 1) * EXTRA_MONTHLY;
+        const yearlyMonthly = Math.round(monthlyTotal * YEARLY_DISCOUNT);
+        const yearlyTotal = yearlyMonthly * 12;
+        const yearlySaved = (monthlyTotal * 12) - yearlyTotal;
+
+        const displayedMonthly = billingMode === 'yearly' ? yearlyMonthly : monthlyTotal;
+        const perDevice = Math.round(displayedMonthly / deviceCount);
+        const qrLimit = Math.round((yearlyMonthly / QR_RATE) / 1000) * 1000;
+
+        countText.textContent = pluralDevice(deviceCount);
+        slider.value = String(deviceCount);
+
+        priceEl.innerHTML = fmtKc(displayedMonthly) + ' <span>/ měs.</span>';
+        if (billingMode === 'yearly') {
+          subEl.textContent = 'Roční fakturace: ' + fmtKc(yearlyTotal) + ' / rok (ušetříte ' + fmtKc(yearlySaved) + ')';
+          formulaEl.textContent = 'Při roční platbě sleva 10 % ze základu 119 Kč + 45 Kč za každý další terminál';
+        } else {
+          subEl.textContent = 'Při roční platbě ' + fmtKc(yearlyMonthly) + ' / měs. (' + fmtKc(yearlyTotal) + ' / rok)';
+          formulaEl.textContent = 'Základ 119 Kč (1. terminál) + 45 Kč za každý další terminál';
+        }
+
+        perDeviceEl.textContent = fmtKc(perDevice) + ' / měs.';
+        qrLimitEl.textContent = fmtKc(qrLimit) + ' / měs.*';
+
+        presetChips.forEach(function (chip) {
+          chip.classList.toggle('active', Number(chip.getAttribute('data-count')) === deviceCount);
+        });
+      }
+
+      slider.addEventListener('input', function () {
+        deviceCount = Math.max(1, Math.min(50, Number(slider.value) || 1));
+        render();
+      });
+
+      btnMinus.addEventListener('click', function () {
+        if (deviceCount > 1) {
+          deviceCount--;
+          render();
+        }
+      });
+
+      btnPlus.addEventListener('click', function () {
+        if (deviceCount < 50) {
+          deviceCount++;
+          render();
+        }
+      });
+
+      presetChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          deviceCount = Number(chip.getAttribute('data-count')) || 1;
+          render();
         });
       });
+
+      billingButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          billingMode = btn.getAttribute('data-billing');
+          billingButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          render();
+        });
+      });
+
+      render();
     })();
   </script>
 </body>
