@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Elektronická účtenka | Zaplatím</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B192C'/%3E%3Crect x='13' y='13' width='26' height='38' rx='6' stroke='%23ffffff' stroke-width='4' fill='none'/%3E%3Cpath d='M20 33l5 5 9-10' stroke='%2310B981' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --navy: #0b192c;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--navy);
+      display: grid;
+      place-items: center;
+    }
+    .badge-ok {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      background: rgba(16, 185, 129, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .receipt {
+      background: var(--paper);
+      border-radius: 20px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 40px -14px rgba(15, 23, 42, 0.14);
+      border: 1px solid #e2e8f0;
+    }
+    .merchant-head {
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+    .merchant-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .merchant-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .section {
+      padding: 14px 0;
+      border-bottom: 1.5px dashed var(--border);
+    }
+    .section:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .section-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--soft);
+      margin-bottom: 8px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    .row .k { color: var(--muted); flex-shrink: 0; }
+    .row .v {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-all;
+    }
+    .total-box {
+      padding: 16px 0;
+      border-bottom: 1.5px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .total-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .total-amount {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .vat-note {
+      font-size: 0.8rem;
+      color: var(--soft);
+      text-align: right;
+      margin-top: 2px;
+    }
+    .pok-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      word-break: break-all;
+      color: var(--navy);
+    }
+    .actions {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .btn:hover { opacity: 0.94; }
+    .empty-state {
+      text-align: center;
+      padding: 32px 12px;
+      color: var(--muted);
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--soft);
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .topbar .badge-ok, .actions, .footer-note { display: none !important; }
+      .receipt { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="https://zaplatim.eu" class="brand">
+        <span class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="12" height="16" rx="2.5" stroke="#ffffff" stroke-width="2"/>
+            <path d="M6.5 12.2l2.1 2.1 3.9-4.3" stroke="#10B981" stroke-width="2.3"/>
+          </svg>
+        </span>
+        <span>Zaplatím</span>
+      </a>
+      <span class="badge-ok">✓ Elektronická účtenka</span>
+    </div>
+
+    <div class="receipt" id="receipt-root">
+      <div class="empty-state">Načítám údaje účtenky…</div>
+    </div>
+
+    <div class="actions" id="receipt-actions" style="display:none;">
+      <button type="button" class="btn" onclick="window.print()">Uložit PDF / Vytisknout účtenku</button>
+    </div>
+
+    <div class="footer-note">
+      Vystaveno v pokladním systému <a href="https://zaplatim.eu" style="color:inherit;font-weight:600;">Zaplatím</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.getElementById('receipt-root');
+      const actions = document.getElementById('receipt-actions');
+
+      function esc(str) {
+        const div = document.createElement('div');
+        div.textContent = str == null ? '' : String(str);
+        return div.innerHTML;
+      }
+
+      function row(label, value) {
+        if (value == null || String(value).trim() === '') return '';
+        return '<div class="row"><span class="k">' + esc(label) + '</span><span class="v">' + esc(value) + '</span></div>';
+      }
+
+      function decodeBase64UrlJson(hash) {
+        const clean = hash.replace(/^#/, '').trim();
+        if (!clean) return null;
+        let b64 = clean.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4 !== 0) b64 += '=';
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const json = new TextDecoder('utf-8').decode(bytes);
+        return JSON.parse(json);
+      }
+
+      try {
+        const data = decodeBase64UrlJson(window.location.hash);
+        if (!data) {
+          root.innerHTML = '<div class="empty-state"><strong>Účtenka neobsahuje data.</strong><br/>Naskenujte prosím celý QR kód z displeje pokladny.</div>';
+          return;
+        }
+
+        const methodMap = {
+          CASH: 'Hotově',
+          CARD: 'Platební kartou',
+          QR: 'Okamžitá QR platba'
+        };
+
+        const merchantTitle = data.m || data.sh || 'Doklad o zaplacení';
+        const metaLines = [];
+        if (data.adr) metaLines.push(esc(data.adr));
+        const ids = [];
+        if (data.ico) ids.push('IČO: ' + esc(data.ico));
+        if (data.dic) ids.push('DIČ: ' + esc(data.dic));
+        if (ids.length) metaLines.push(ids.join(' • '));
+        if (data.sh && data.m && data.sh !== data.m) metaLines.push('Provozovna / pokladna: ' + esc(data.sh));
+
+        const formattedAmt = typeof data.amt === 'number'
+          ? data.amt.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          : String(data.amt || '0,00');
+        const currency = data.cur || 'CZK';
+        const displayCurrency = currency === 'CZK' ? 'Kč' : currency;
+
+        let html = '';
+        html += '<div class="merchant-head">';
+        html += '<div class="merchant-name">' + esc(merchantTitle) + '</div>';
+        if (metaLines.length) {
+          html += '<div class="merchant-meta">' + metaLines.join('<br/>') + '</div>';
+        }
+        html += '</div>';
+
+        html += '<div class="section">';
+        html += '<div class="section-title">Položka a platba</div>';
+        html += row('Položka', data.nt || 'Prodej zboží / služeb');
+        html += row('Datum a čas', data.dt);
+        html += row('Způsob úhrady', methodMap[data.pm] || data.pm);
+        if (data.vs) html += row('Variabilní symbol', data.vs);
+        html += '</div>';
+
+        html += '<div class="total-box">';
+        html += '<span class="total-label">Celkem uhrazeno</span>';
+        html += '<div><div class="total-amount">' + esc(formattedAmt) + ' ' + esc(displayCurrency) + '</div>';
+        if (data.vat) html += '<div class="vat-note">' + esc(data.vat) + '</div>';
+        html += '</div></div>';
+
+        if (data.pm === 'CARD' && (data.cb || data.pan || data.ac || data.aid || data.tid || data.mid || data.ref)) {
+          html += '<div class="section">';
+          html += '<div class="section-title">Údaje karetní transakce</div>';
+          html += row('Karta', data.cb);
+          html += row('Číslo karty', data.pan);
+          html += row('Autorizační kód', data.ac);
+          html += row('AID', data.aid);
+          html += row('TID terminálu', data.tid);
+          html += row('MID obchodníka', data.mid);
+          html += row('Ref. transakce', data.ref);
+          html += '</div>';
+        }
+
+        if (data.rn || data.pok || data.cr || data.bu) {
+          html += '<div class="section">';
+          html += '<div class="section-title">Evidence tržeb (EET 2.0)</div>';
+          html += row('Pořadové č. dokladu', data.rn);
+          html += row('ID pokladny', data.cr);
+          html += row('ID jednotky', data.bu);
+          if (data.pok) {
+            html += '<div class="row"><span class="k">Kód POK</span></div>';
+            html += '<div class="pok-code">' + esc(data.pok) + '</div>';
+          }
+          html += '</div>';
+        }
+
+        root.innerHTML = html;
+        actions.style.display = 'grid';
+      } catch (e) {
+        root.innerHTML = '<div class="empty-state"><strong>Nepodařilo se načíst účtenku.</strong><br/>Odkaz je neúplný nebo poškozený.</div>';
+      }
+    })();
+  </script>
+</body>
+</html>
