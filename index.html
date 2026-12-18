@@ -102,13 +102,22 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
-      font-size: 0.95rem;
+      gap: 22px;
+      font-size: 0.94rem;
       font-weight: 500;
       color: var(--ink-muted);
     }
 
     .nav-links a:hover {
+      color: var(--navy);
+    }
+
+    .nav-links a.nav-quickstart {
+      color: var(--emerald-dark);
+      font-weight: 600;
+    }
+
+    .nav-links a.nav-quickstart:hover {
       color: var(--navy);
     }
 
@@ -215,7 +224,31 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 36px;
+      margin-bottom: 14px;
+    }
+
+    .hero-guide {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin-bottom: 30px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-guide a {
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .hero-guide a.primary-guide {
+      color: var(--emerald-dark);
+    }
+
+    .hero-guide a.secondary-guide {
+      color: var(--navy);
     }
 
     .hero-badges {
@@ -792,6 +825,7 @@
         <a href="#funkce">Řešení 4 v 1</a>
         <a href="#pro-koho">Pro koho</a>
         <a href="/cenik">Ceník</a>
+        <a href="/navod-rychly.pdf" target="_blank" rel="noopener noreferrer" class="nav-quickstart">EET za 10 min</a>
         <a href="#bezpecnost">Bezpečnost &amp; SoftPOS</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
@@ -818,6 +852,13 @@
         <div class="hero-actions">
           <a href="#registrace" class="btn btn-primary">Vytvořit účet provozovny</a>
           <a href="/cenik" class="btn btn-secondary">Zobrazit ceník</a>
+        </div>
+
+        <div class="hero-guide">
+          <span>Jak to zprovoznit?</span>
+          <a href="/navod-rychly.pdf" target="_blank" rel="noopener noreferrer" class="primary-guide">Rychlý start za 10 minut (PDF)</a>
+          <span aria-hidden="true">·</span>
+          <a href="/navod.pdf" target="_blank" rel="noopener noreferrer" class="secondary-guide">Podrobný návod (PDF)</a>
         </div>
 
         <div class="hero-badges">
