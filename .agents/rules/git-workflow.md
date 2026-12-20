@@ -9,3 +9,4 @@ trigger: always_on
 - Neprováděj změny mimo složku `Zaplatim.Web` a nikam neukládej hesla ani citlivé údaje.
 - Po úpravách webu vždy vysvětli, co se změnilo, a připomeň uživateli, aby si změny zkontroloval v prohlížeči (otevřením `index.html`).
 - Příkazy `git add`, `git commit` a `git push origin HEAD` spouštěj až tehdy, když ti uživatel napíše, že jsou změny v pořádku a chce je uložit na GitHub.
+- Pokyn „Ulož to“ znamená provést všechny kroky pro uložení aktuálních změn na GitHub (`git add`, `git commit` a `git push origin HEAD`).
