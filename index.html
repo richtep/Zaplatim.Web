@@ -157,6 +157,49 @@
       background: var(--surface-alt);
     }
 
+    .btn-gplay {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 17px 7px 13px;
+      border-radius: 10px;
+      background: #000000;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 20px -6px rgba(11, 25, 44, 0.38);
+      transition: all 0.18s ease;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .btn-gplay:hover {
+      background: #18181b;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -6px rgba(11, 25, 44, 0.48);
+    }
+
+    .btn-gplay-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .btn-gplay-sub {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 2px;
+    }
+
+    .btn-gplay-main {
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
     .btn-sm {
       padding: 9px 18px;
       font-size: 0.88rem;
@@ -292,113 +335,187 @@
     }
 
     .phone-screen {
-      background: var(--surface);
+      background: #ffffff;
       border-radius: 28px;
-      padding: 20px;
+      padding: 16px 16px 12px;
       color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      min-height: 492px;
     }
 
     .phone-statusbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      color: var(--ink-soft);
-      margin-bottom: 16px;
+      color: #64748b;
+      margin-bottom: 12px;
+      padding: 0 2px;
     }
 
-    .pos-shop-bar {
+    .real-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 12px;
-      background: var(--surface-alt);
-      border-radius: 12px;
-      margin-bottom: 16px;
-      font-size: 0.82rem;
+      margin-bottom: 12px;
     }
 
-    .pos-shop-name {
+    .real-title {
+      font-size: 1.06rem;
       font-weight: 700;
-      color: var(--navy);
+      color: #0f172a;
+      letter-spacing: -0.01em;
     }
 
-    .pos-eet-chip {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--emerald-soft);
-      color: var(--emerald-dark);
-    }
-
-    .pos-amount-box {
-      text-align: center;
-      padding: 14px 10px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      margin-bottom: 14px;
-    }
-
-    .pos-amount-label {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-soft);
+    .real-shop {
+      font-size: 0.84rem;
       font-weight: 600;
+      color: #1565c0;
     }
 
-    .pos-amount-value {
-      font-size: 2.1rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.03em;
-      line-height: 1.2;
+    .real-amount-box {
+      border: 1.4px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 12px 10px;
+      margin-bottom: 10px;
+      background: #ffffff;
     }
 
-    .pos-note {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      margin-top: 2px;
+    .real-amount-label {
+      font-size: 0.7rem;
+      color: #64748b;
+      margin-bottom: 2px;
     }
 
-    .pos-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .real-amount-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: baseline;
       gap: 6px;
-      margin-bottom: 14px;
+      border-bottom: 1px solid #94a3b8;
+      padding-bottom: 3px;
     }
 
-    .pos-tab {
-      padding: 9px 6px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+    .real-amount-num {
+      font-size: 1.55rem;
+      font-weight: 500;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .real-amount-cur {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .real-note {
       font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ink-muted);
+      color: #94a3b8;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 4px 2px 5px;
+      margin-bottom: 12px;
+    }
+
+    .real-tiles {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .real-tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 20px 14px;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      font-family: inherit;
     }
 
-    .pos-tab.active {
-      background: var(--navy);
+    .real-tile:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.16);
+    }
+
+    .real-tile-qr {
+      background: #1565c0;
       color: #ffffff;
-      border-color: var(--navy);
+      border: 1.5px solid #1565c0;
     }
 
-    .pos-stage {
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 16px;
-      min-height: 205px;
+    .real-tile-card {
+      background: #f3f8fe;
+      color: #1565c0;
+      border: 1.5px solid #1565c0;
+    }
+
+    .real-tile-cash {
+      background: #f1f8f2;
+      color: #2e7d32;
+      border: 1.5px solid #2e7d32;
+    }
+
+    .real-stage {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 14px;
+      margin-bottom: 4px;
+    }
+
+    .real-back-btn {
+      margin-top: 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .real-back-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .real-bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #e2e8f0;
+      margin-top: 12px;
+      padding-top: 8px;
+      text-align: center;
+    }
+
+    .real-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .real-nav-item.active {
+      color: #1565c0;
     }
 
     .nfc-ring {
@@ -846,10 +963,22 @@
           <span class="accent">ve Vašem mobilu</span>
         </h1>
         <p class="hero-lead">
-          Aplikace <strong>Zaplatím</strong> promění Váš telefon v jednoduchý pokladní systém pro řemeslníky, bistra, stánky a lékaře. Umožní Vám přijímat platby v hotovosti, platebními kartami i QR kódem a zprávy o nich automaticky odesílat do elektronické evidence tržeb (EET). Platby v hotovosti budete moci přijímat i při výpadku internetu - zprávy o nich do EET odešle aplikace automaticky.
+          <strong>Zaplatím</strong> promění váš telefon v pokladní systém pro živnostníky, bistra, kavárny a stánky. Online přijmete karty i okamžité QR platby – a když vypadne signál, hotovost a EET&nbsp;2.0 běží spolehlivě dál v offline režimu.
         </p>
 
         <div class="hero-actions">
+          <a href="https://play.google.com/store/apps/details?id=eu.zaplatim.pos&amp;hl=cs" target="_blank" rel="noopener noreferrer" class="btn-gplay" aria-label="Stáhnout aplikaci Zaplatím na Google Play">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M3.61 1.814A1.5 1.5 0 0 0 3 3.024v17.952c0 .49.236.93.61 1.21L13.793 12 3.61 1.814z"/>
+              <path fill="#34A853" d="M17.59 8.204L6.33 1.796c-.97-.552-2.06-.49-2.72.018L13.793 12l3.797-3.796z"/>
+              <path fill="#FBBC04" d="M21.11 10.207l-3.52-2.003L13.793 12l3.797 3.796 3.52-2.003c.78-.443.78-1.543 0-1.986z"/>
+              <path fill="#EA4335" d="M3.61 22.186c.66.508 1.75.57 2.72.018l11.26-6.408L13.793 12 3.61 22.186z"/>
+            </svg>
+            <span class="btn-gplay-text">
+              <span class="btn-gplay-sub">Stáhnout na</span>
+              <span class="btn-gplay-main">Google Play</span>
+            </span>
+          </a>
           <a href="#registrace" class="btn btn-primary">Vytvořit účet provozovny</a>
           <a href="/cenik" class="btn btn-secondary">Zobrazit ceník</a>
         </div>
@@ -883,51 +1012,78 @@
 
       <div class="phone-wrap">
         <div>
-          <div class="phone" role="region" aria-label="Ukázka mobilní pokladny Zaplatím">
+          <div class="phone" role="region" aria-label="Ukázka skutečné obrazovky mobilní aplikace Zaplatím">
             <div class="phone-screen">
               <div class="phone-statusbar">
-                <span>Zaplatím POS</span>
-                <span>5G • NFC aktivní</span>
+                <span>18:57</span>
+                <span>5G • NFC</span>
               </div>
 
-              <div class="pos-shop-bar">
-                <span class="pos-shop-name">Bistro &amp; Káva</span>
-                <span class="pos-eet-chip">EET 2.0 zapnuto</span>
-              </div>
-
-              <div class="pos-amount-box">
-                <div class="pos-amount-label">Částka k úhradě</div>
-                <div class="pos-amount-value">185,00 Kč</div>
-                <div class="pos-note">Stůl 4 • 2× Flat White</div>
-              </div>
-
-              <div class="pos-tabs" role="tablist">
-                <button type="button" class="pos-tab active" data-mode="card">Kartou</button>
-                <button type="button" class="pos-tab" data-mode="qr">QR kód</button>
-                <button type="button" class="pos-tab" data-mode="cash">Hotově</button>
-              </div>
-
-              <div class="pos-stage" id="pos-stage">
-                <div class="nfc-ring">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/>
-                    <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/>
-                    <path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/>
-                    <path d="M16.37 2a20.16 20.16 0 0 1 0 20"/>
-                  </svg>
+              <div id="pos-home" style="display:flex;flex-direction:column;flex:1;">
+                <div class="real-header">
+                  <span class="real-title">Nová platba</span>
+                  <span class="real-shop">Pokladna 1 ▾</span>
                 </div>
-                <div class="stage-title">Přiložte kartu nebo telefon</div>
-                <div class="stage-sub">Bezpečný přenos částky do certifikovaného terminálu v mobilu (SoftPOS).</div>
-                <div class="card-brands">
-                  <span class="brand-pill">VISA</span>
-                  <span class="brand-pill">Mastercard</span>
-                  <span class="brand-pill">Apple Pay</span>
-                  <span class="brand-pill">Google Pay</span>
+
+                <div class="real-amount-box">
+                  <div class="real-amount-label">Částka</div>
+                  <div class="real-amount-row">
+                    <span class="real-amount-num">185</span>
+                    <span class="real-amount-cur">Kč</span>
+                  </div>
+                </div>
+
+                <div class="real-note">Poznámka</div>
+
+                <div class="real-tiles">
+                  <button type="button" class="real-tile real-tile-qr" data-mode="qr">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1"/>
+                      <rect x="14" y="3" width="7" height="7" rx="1"/>
+                      <rect x="3" y="14" width="7" height="7" rx="1"/>
+                      <path d="M14 14h3v3h-3zM18 18h3v3h-3zM19 14h2v2M14 19h2v2"/>
+                    </svg>
+                    QR platba
+                  </button>
+                  <button type="button" class="real-tile real-tile-card" data-mode="card">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                      <rect x="2" y="5" width="20" height="14" rx="2.5"/>
+                      <line x1="2" y1="10" x2="22" y2="10"/>
+                      <line x1="6" y1="15" x2="10" y2="15"/>
+                    </svg>
+                    Platba kartou
+                  </button>
+                  <button type="button" class="real-tile real-tile-cash" data-mode="cash">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="2" y="6" width="16" height="11" rx="2"/>
+                      <circle cx="10" cy="11.5" r="2.2"/>
+                      <ellipse cx="19" cy="15" rx="3" ry="1.4" fill="#f1f8f2"/>
+                      <path d="M16 15v3c0 .8 1.3 1.4 3 1.4s3-.6 3-1.4v-3"/>
+                    </svg>
+                    Platba hotově
+                  </button>
+                </div>
+              </div>
+
+              <div class="real-stage" id="pos-stage" style="display:none;"></div>
+
+              <div class="real-bottom-nav" aria-hidden="true">
+                <div class="real-nav-item active">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  <span>Platba</span>
+                </div>
+                <div class="real-nav-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  <span>Historie</span>
+                </div>
+                <div class="real-nav-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  <span>Nastavení</span>
                 </div>
               </div>
             </div>
           </div>
-          <div class="phone-caption">Ukázka aplikace – přepněte mezi Kartou, QR kódem a Hotovostí</div>
+          <div class="phone-caption">Náhled aplikace – zkuste kliknout na způsob platby</div>
         </div>
       </div>
     </div>
@@ -1094,11 +1250,11 @@
         </p>
 
         <div class="eco-grid">
-          <div class="eco-card current">
-            <span class="eco-tag">Mobilní aplikace</span>
-            <h3>Zaplatím (Android)</h3>
+          <a href="https://play.google.com/store/apps/details?id=eu.zaplatim.pos&amp;hl=cs" target="_blank" rel="noopener noreferrer" class="eco-card current">
+            <span class="eco-tag">Google Play • Android</span>
+            <h3>Zaplatím (Android) ↗</h3>
             <p>Karetní terminál v mobilu (SoftPOS), okamžité QR platby, hotovost a nativní offline EET 2.0 v jedné aplikaci.</p>
-          </div>
+          </a>
           <a href="https://qr-terminal.cz" target="_blank" rel="noopener noreferrer" class="eco-card">
             <span class="eco-tag">Klientský portál &amp; web</span>
             <h3>QR-Terminal.cz ↗</h3>
@@ -1112,6 +1268,18 @@
         </div>
 
         <div class="portal-actions">
+          <a href="https://play.google.com/store/apps/details?id=eu.zaplatim.pos&amp;hl=cs" target="_blank" rel="noopener noreferrer" class="btn-gplay" aria-label="Stáhnout aplikaci Zaplatím na Google Play">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M3.61 1.814A1.5 1.5 0 0 0 3 3.024v17.952c0 .49.236.93.61 1.21L13.793 12 3.61 1.814z"/>
+              <path fill="#34A853" d="M17.59 8.204L6.33 1.796c-.97-.552-2.06-.49-2.72.018L13.793 12l3.797-3.796z"/>
+              <path fill="#FBBC04" d="M21.11 10.207l-3.52-2.003L13.793 12l3.797 3.796 3.52-2.003c.78-.443.78-1.543 0-1.986z"/>
+              <path fill="#EA4335" d="M3.61 22.186c.66.508 1.75.57 2.72.018l11.26-6.408L13.793 12 3.61 22.186z"/>
+            </svg>
+            <span class="btn-gplay-text">
+              <span class="btn-gplay-sub">Stáhnout na</span>
+              <span class="btn-gplay-main">Google Play</span>
+            </span>
+          </a>
           <a href="https://qr-terminal.cz/qr/register" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             Registrovat provozovnu
           </a>
@@ -1135,7 +1303,7 @@
         <div class="eyebrow">Spojte se s námi</div>
         <h2>Chcete Zaplatím nasadit ve svém provozu nebo řešíte partnerskou integraci?</h2>
         <p>
-          Aplikace je aktuálně v předběžném přístupu na Google Play před veřejným spuštěním na přelomu roku. Napište nám a ozveme se vám obratem.
+          Aplikace Zaplatím je veřejně ke stažení v Obchodě Google Play. Potřebujete pomoci se zprovozněním nebo řešíte partnerskou integraci? Napište nám a ozveme se vám obratem.
         </p>
         <div class="email-pill">info@zaplatim.eu</div>
       </div>
@@ -1160,11 +1328,27 @@
 
   <script>
     (function () {
+      const home = document.getElementById('pos-home');
       const stage = document.getElementById('pos-stage');
-      const tabs = document.querySelectorAll('.pos-tab');
+      const tiles = document.querySelectorAll('.real-tile');
 
       const views = {
+        qr: `
+          <div style="font-weight:700;font-size:1.15rem;color:#0f172a;margin-bottom:10px;">185,00 Kč</div>
+          <div style="background:#fff;padding:12px;border-radius:14px;border:1px solid #cbd5e1;margin-bottom:12px;">
+            <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0b192c" stroke-width="1.8">
+              <rect x="3" y="3" width="7" height="7"/><rect x="5.5" y="5.5" width="2" height="2" fill="#0b192c"/>
+              <rect x="14" y="3" width="7" height="7"/><rect x="16.5" y="5.5" width="2" height="2" fill="#0b192c"/>
+              <rect x="3" y="14" width="7" height="7"/><rect x="5.5" y="16.5" width="2" height="2" fill="#0b192c"/>
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM19 14h2v2M14 19h2v2"/>
+            </svg>
+          </div>
+          <div class="stage-title">Naskenujte QR kód v bance</div>
+          <div class="stage-sub">Automatické potvrzení připsání platby na účet a okamžité odeslání do EET 2.0.</div>
+          <button type="button" class="real-back-btn">← Zpět na Novou platbu</button>
+        `,
         card: `
+          <div style="font-weight:700;font-size:1.15rem;color:#0f172a;margin-bottom:12px;">185,00 Kč</div>
           <div class="nfc-ring">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/>
@@ -1174,44 +1358,41 @@
             </svg>
           </div>
           <div class="stage-title">Přiložte kartu nebo telefon</div>
-          <div class="stage-sub">Bezpečný přenos částky do certifikovaného terminálu v mobilu (SoftPOS).</div>
+          <div class="stage-sub">Částka se automaticky přenese do KB SmartPay PayPhone nebo Comgate Tap.</div>
           <div class="card-brands">
             <span class="brand-pill">VISA</span>
             <span class="brand-pill">Mastercard</span>
             <span class="brand-pill">Apple Pay</span>
             <span class="brand-pill">Google Pay</span>
           </div>
-        `,
-        qr: `
-          <div style="background:#fff;padding:10px;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:10px;">
-            <svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="#0b192c" stroke-width="1.8">
-              <rect x="3" y="3" width="7" height="7"/><rect x="5.5" y="5.5" width="2" height="2" fill="#0b192c"/>
-              <rect x="14" y="3" width="7" height="7"/><rect x="16.5" y="5.5" width="2" height="2" fill="#0b192c"/>
-              <rect x="3" y="14" width="7" height="7"/><rect x="5.5" y="16.5" width="2" height="2" fill="#0b192c"/>
-              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM19 14h2v2M14 19h2v2"/>
-            </svg>
-          </div>
-          <div class="stage-title">Naskenujte QR kód v bance</div>
-          <div class="stage-sub">VS: 20261126 • Čekám na okamžitou platbu (automatické potvrzení).</div>
+          <button type="button" class="real-back-btn">← Zpět na Novou platbu</button>
         `,
         cash: `
-          <div class="nfc-ring" style="background:rgba(16,185,129,0.16);">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <div class="nfc-ring" style="background:rgba(46,125,50,0.14);color:#2e7d32;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"/>
             </svg>
           </div>
           <div class="stage-title">Hotovost 185,00 Kč přijata</div>
-          <div class="stage-sub">EET 2.0 potvrzeno • POK: B8F4-92A1-44C0 (funguje i v offline režimu).</div>
+          <div class="stage-sub">EET 2.0 potvrzeno • POK: c73cc558-…-02 (funguje i v offline režimu bez internetu).</div>
+          <button type="button" class="real-back-btn">← Zpět na Novou platbu</button>
         `
       };
 
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          tabs.forEach(function (t) { t.classList.remove('active'); });
-          tab.classList.add('active');
-          const mode = tab.getAttribute('data-mode');
+      function showHome() {
+        stage.style.display = 'none';
+        home.style.display = 'flex';
+      }
+
+      tiles.forEach(function (tile) {
+        tile.addEventListener('click', function () {
+          const mode = tile.getAttribute('data-mode');
           if (mode && views[mode]) {
+            home.style.display = 'none';
             stage.innerHTML = views[mode];
+            stage.style.display = 'flex';
+            const backBtn = stage.querySelector('.real-back-btn');
+            if (backBtn) backBtn.addEventListener('click', showHome);
           }
         });
       });
