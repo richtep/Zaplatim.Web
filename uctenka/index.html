@@ -131,11 +131,188 @@
       color: var(--navy);
       letter-spacing: -0.02em;
     }
+    .total-amount.reversal {
+      color: #dc2626;
+    }
+    .reversal-banner {
+      margin-top: 10px;
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #b91c1c;
+      background: #fee2e2;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
     .vat-note {
       font-size: 0.8rem;
       color: var(--soft);
       text-align: right;
       margin-top: 2px;
+    }
+    .details-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .details-toggle:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .details-toggle .chev {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 0.85rem;
+      color: var(--soft);
+    }
+    .details-toggle[aria-expanded="true"] .chev {
+      transform: rotate(180deg);
+    }
+    .details-panel {
+      margin-top: 12px;
+    }
+    .details-status {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .details-retry {
+      margin-top: 8px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .details-retry:hover {
+      background: #f1f5f9;
+    }
+    .zdd-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .zdd-warn {
+      font-size: 0.8rem;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.88rem;
+    }
+    .item-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .item-main {
+      min-width: 0;
+      flex: 1;
+    }
+    .item-name {
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .item-sub {
+      font-size: 0.78rem;
+      color: var(--soft);
+      margin-top: 2px;
+    }
+    .item-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #6d28d9;
+      background: #f5f3ff;
+      border-radius: 4px;
+      padding: 1px 5px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .item-total {
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: right;
+      color: var(--navy);
+    }
+    .vat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+    .vat-table th {
+      text-align: right;
+      font-weight: 700;
+      color: var(--soft);
+      border-bottom: 1px solid #cbd5e1;
+      padding: 4px 2px;
+    }
+    .vat-table th:first-child,
+    .vat-table td:first-child {
+      text-align: left;
+    }
+    .vat-table td {
+      text-align: right;
+      padding: 4px 2px;
+      color: var(--ink);
+    }
+    .vat-table tr.vat-sum td {
+      border-top: 1px solid #cbd5e1;
+      font-weight: 700;
+      color: var(--navy);
+      padding-top: 6px;
+    }
+    .non-vat-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #e2e8f0;
     }
     .pok-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -178,8 +355,10 @@
     }
     @media print {
       body { background: #ffffff; padding: 0; }
-      .topbar .badge-ok, .actions, .footer-note { display: none !important; }
+      .topbar .badge-ok, .actions, .footer-note, .details-toggle, .details-retry { display: none !important; }
       .receipt { box-shadow: none; border: none; padding: 0; }
+      .details-panel[data-loaded="true"] { display: block !important; margin-top: 0; }
+      .details-section[data-loaded="false"] { display: none !important; }
     }
   </style>
 </head>
@@ -216,15 +395,200 @@
       const root = document.getElementById('receipt-root');
       const actions = document.getElementById('receipt-actions');
 
+      const API_BASE = 'https://qr-terminal.cz';
+      const TOKEN_RE = /^[A-Za-z0-9_-]{16,64}$/;
+
       function esc(str) {
         const div = document.createElement('div');
         div.textContent = str == null ? '' : String(str);
         return div.innerHTML;
       }
 
+      function fmtMoney(val) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return String(val == null ? '0,00' : val);
+        return num.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtQty(val) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return String(val == null ? '1' : val);
+        return Number.isInteger(num)
+          ? num.toLocaleString('cs-CZ')
+          : num.toLocaleString('cs-CZ', { minimumFractionDigits: 0, maximumFractionDigits: 3 });
+      }
+
       function row(label, value) {
         if (value == null || String(value).trim() === '') return '';
         return '<div class="row"><span class="k">' + esc(label) + '</span><span class="v">' + esc(value) + '</span></div>';
+      }
+
+      function renderPublicDetails(details) {
+        const items = details.items || details.Items || [];
+        const vat = details.vatSummary || details.VatSummary || null;
+        const cur = (details.currency || details.Currency || 'CZK') === 'CZK' ? 'Kč' : (details.currency || details.Currency);
+        const isVatPayer = Boolean(vat && (vat.isVatPayer ?? vat.IsVatPayer));
+        const isZdd = Boolean(vat && (vat.isZdd ?? vat.IsZdd));
+        const exceedsZdd = Boolean(vat && (vat.exceedsZddLimit ?? vat.ExceedsZddLimit));
+        const vatLines = (vat && (vat.lines || vat.Lines)) || [];
+        const nonVatTotal = Number(vat ? (vat.nonVatTotal ?? vat.NonVatTotal ?? 0) : 0);
+
+        let out = '';
+
+        if (isZdd) {
+          out += '<div class="zdd-badge">Zjednodušený daňový doklad (§ 30a ZDPH)</div>';
+        } else if (exceedsZdd) {
+          out += '<div class="zdd-warn">Částka přesahuje limit 10 000 Kč pro zjednodušený daňový doklad.</div>';
+        }
+
+        if (items.length > 0) {
+          out += '<div class="section-title">Položky účtenky</div>';
+          out += '<div class="item-list">';
+          for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            const name = it.name ?? it.Name ?? '';
+            const qty = it.quantity ?? it.Quantity ?? 1;
+            const unit = it.unit ?? it.Unit ?? 'ks';
+            const unitPrice = it.unitPrice ?? it.UnitPrice ?? 0;
+            const discount = Number(it.discountAmount ?? it.DiscountAmount ?? 0);
+            const lineTotal = it.lineTotal ?? it.LineTotal ?? 0;
+            const vatRate = it.vatRate ?? it.VatRate;
+            const isVoucher = Boolean(it.isVoucherRecharge ?? it.IsVoucherRecharge);
+            const note = it.note ?? it.Note;
+
+            const subParts = [fmtQty(qty) + ' ' + unit + ' × ' + fmtMoney(unitPrice) + ' ' + cur];
+            if (discount !== 0) {
+              subParts.push('sleva ' + fmtMoney(Math.abs(discount)) + ' ' + cur);
+            }
+            if (isVatPayer && !isVoucher && vatRate != null) {
+              subParts.push('DPH ' + fmtQty(vatRate) + ' %');
+            }
+
+            out += '<div class="item-row">';
+            out += '<div class="item-main">';
+            out += '<div class="item-name">' + esc(name);
+            if (isVoucher) out += '<span class="item-tag">Poukaz</span>';
+            out += '</div>';
+            out += '<div class="item-sub">' + esc(subParts.join(' • ')) + '</div>';
+            if (note) {
+              out += '<div class="item-sub">' + esc(note) + '</div>';
+            }
+            out += '</div>';
+            out += '<div class="item-total">' + esc(fmtMoney(lineTotal)) + ' ' + esc(cur) + '</div>';
+            out += '</div>';
+          }
+          out += '</div>';
+        }
+
+        if (isVatPayer && vatLines.length > 0) {
+          const totalBase = vat.totalBase ?? vat.TotalBase ?? 0;
+          const totalVat = vat.totalVat ?? vat.TotalVat ?? 0;
+          const taxableTotal = vat.taxableTotal ?? vat.TaxableTotal ?? 0;
+
+          out += '<div class="section-title">Rekapitulace DPH</div>';
+          out += '<table class="vat-table"><thead><tr>';
+          out += '<th>Sazba</th><th>Základ</th><th>DPH</th><th>Celkem</th>';
+          out += '</tr></thead><tbody>';
+          for (let j = 0; j < vatLines.length; j++) {
+            const l = vatLines[j];
+            const rate = l.vatRate ?? l.VatRate ?? 0;
+            const baseAmt = l.baseAmount ?? l.BaseAmount ?? 0;
+            const vatAmt = l.vatAmount ?? l.VatAmount ?? 0;
+            const totAmt = l.totalAmount ?? l.TotalAmount ?? 0;
+            out += '<tr>';
+            out += '<td>' + esc(fmtQty(rate)) + ' %</td>';
+            out += '<td>' + esc(fmtMoney(baseAmt)) + '</td>';
+            out += '<td>' + esc(fmtMoney(vatAmt)) + '</td>';
+            out += '<td>' + esc(fmtMoney(totAmt)) + '</td>';
+            out += '</tr>';
+          }
+          out += '<tr class="vat-sum">';
+          out += '<td>Celkem</td>';
+          out += '<td>' + esc(fmtMoney(totalBase)) + '</td>';
+          out += '<td>' + esc(fmtMoney(totalVat)) + '</td>';
+          out += '<td>' + esc(fmtMoney(taxableTotal)) + ' ' + esc(cur) + '</td>';
+          out += '</tr></tbody></table>';
+
+          if (nonVatTotal !== 0) {
+            out += '<div class="non-vat-line"><span>Mimo předmět DPH (poukazy)</span><strong>' + esc(fmtMoney(nonVatTotal)) + ' ' + esc(cur) + '</strong></div>';
+          }
+        }
+
+        if (!out) {
+          return '<div class="details-status">Detailní položky k této účtence nejsou k dispozici.</div>';
+        }
+        return out;
+      }
+
+      function wirePublicDetails(token, showLabel, hideLabel) {
+        const section = document.getElementById('details-section');
+        const btn = document.getElementById('details-toggle');
+        const btnText = document.getElementById('details-toggle-text');
+        const panel = document.getElementById('details-panel');
+        if (!section || !btn || !panel) return;
+
+        let loaded = false;
+        let loading = false;
+
+        async function loadDetails() {
+          if (loaded || loading) return;
+          loading = true;
+          panel.innerHTML = '<div class="details-status">Načítám položky a rozpis DPH…</div>';
+
+          const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+
+          try {
+            const resp = await fetch(API_BASE + '/api/public-receipt/' + encodeURIComponent(token), {
+              method: 'GET',
+              headers: { 'Accept': 'application/json' },
+              signal: controller ? controller.signal : undefined
+            });
+            if (timer) clearTimeout(timer);
+
+            if (resp.status === 404) {
+              loaded = true;
+              panel.innerHTML = '<div class="details-status">Detailní položky k této účtence nejsou k dispozici.</div>';
+              return;
+            }
+            if (resp.status === 429) {
+              panel.innerHTML = '<div class="details-status">Příliš mnoho požadavků. Zkuste to prosím za chvíli.<br/><button type="button" class="details-retry" id="details-retry-btn">Zkusit znovu</button></div>';
+              const r = document.getElementById('details-retry-btn');
+              if (r) r.addEventListener('click', loadDetails);
+              return;
+            }
+            if (!resp.ok) {
+              throw new Error('HTTP ' + resp.status);
+            }
+
+            const details = await resp.json();
+            loaded = true;
+            panel.dataset.loaded = 'true';
+            section.dataset.loaded = 'true';
+            panel.innerHTML = renderPublicDetails(details);
+          } catch (err) {
+            if (timer) clearTimeout(timer);
+            panel.innerHTML = '<div class="details-status">Nepodařilo se načíst položky ze serveru (zkontrolujte připojení). Základní údaje účtenky výše jsou platné i offline.<br/><button type="button" class="details-retry" id="details-retry-btn">Zkusit znovu</button></div>';
+            const r = document.getElementById('details-retry-btn');
+            if (r) r.addEventListener('click', loadDetails);
+          } finally {
+            loading = false;
+          }
+        }
+
+        btn.addEventListener('click', function () {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          if (isOpen) {
+            btn.setAttribute('aria-expanded', 'false');
+            if (btnText) btnText.textContent = showLabel;
+            panel.style.display = 'none';
+          } else {
+            btn.setAttribute('aria-expanded', 'true');
+            if (btnText) btnText.textContent = hideLabel;
+            panel.style.display = 'block';
+            if (!loaded) loadDetails();
+          }
+        });
       }
 
       function decodeBase64UrlJson(hash) {
@@ -249,8 +613,12 @@
         const methodMap = {
           CASH: 'Hotově',
           CARD: 'Platební kartou',
-          QR: 'Okamžitá QR platba'
+          QR: 'Okamžitá QR platba',
+          VOUCHER: 'Poukaz'
         };
+
+        const isReversal = (typeof data.amt === 'number' && data.amt < 0)
+          || (typeof data.rn === 'string' && data.rn.indexOf('ST-') === 0);
 
         const merchantTitle = data.m || data.sh || 'Doklad o zaplacení';
         const metaLines = [];
@@ -262,7 +630,7 @@
         if (data.sh && data.m && data.sh !== data.m) metaLines.push('Provozovna / pokladna: ' + esc(data.sh));
 
         const formattedAmt = typeof data.amt === 'number'
-          ? data.amt.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          ? fmtMoney(data.amt)
           : String(data.amt || '0,00');
         const currency = data.cur || 'CZK';
         const displayCurrency = currency === 'CZK' ? 'Kč' : currency;
@@ -272,6 +640,9 @@
         html += '<div class="merchant-name">' + esc(merchantTitle) + '</div>';
         if (metaLines.length) {
           html += '<div class="merchant-meta">' + metaLines.join('<br/>') + '</div>';
+        }
+        if (isReversal) {
+          html += '<div class="reversal-banner">Storno / Opravný doklad</div>';
         }
         html += '</div>';
 
@@ -284,10 +655,23 @@
         html += '</div>';
 
         html += '<div class="total-box">';
-        html += '<span class="total-label">Celkem uhrazeno</span>';
-        html += '<div><div class="total-amount">' + esc(formattedAmt) + ' ' + esc(displayCurrency) + '</div>';
+        html += '<span class="total-label">' + (isReversal ? 'Celkem vráceno' : 'Celkem uhrazeno') + '</span>';
+        html += '<div><div class="total-amount' + (isReversal ? ' reversal' : '') + '">' + esc(formattedAmt) + ' ' + esc(displayCurrency) + '</div>';
         if (data.vat) html += '<div class="vat-note">' + esc(data.vat) + '</div>';
         html += '</div></div>';
+
+        const receiptToken = typeof data.rt === 'string' && TOKEN_RE.test(data.rt.trim()) ? data.rt.trim() : null;
+        const isNonVatNote = typeof data.vat === 'string' && data.vat.toLowerCase().indexOf('neplátce') !== -1;
+        const detailsShowLabel = isNonVatNote ? 'Zobrazit položky účtenky' : 'Zobrazit položky a rozpis DPH';
+        const detailsHideLabel = isNonVatNote ? 'Skrýt položky účtenky' : 'Skrýt položky a rozpis DPH';
+        if (receiptToken) {
+          html += '<div class="section details-section" id="details-section" data-loaded="false">';
+          html += '<button type="button" class="details-toggle" id="details-toggle" aria-expanded="false" aria-controls="details-panel">';
+          html += '<span id="details-toggle-text">' + esc(detailsShowLabel) + '</span><span class="chev" aria-hidden="true">▼</span>';
+          html += '</button>';
+          html += '<div class="details-panel" id="details-panel" data-loaded="false" style="display:none;"></div>';
+          html += '</div>';
+        }
 
         if (data.pm === 'CARD' && (data.cb || data.pan || data.ac || data.aid || data.tid || data.mid || data.ref)) {
           html += '<div class="section">';
@@ -316,6 +700,7 @@
         }
 
         root.innerHTML = html;
+        if (receiptToken) wirePublicDetails(receiptToken, detailsShowLabel, detailsHideLabel);
         actions.style.display = 'grid';
       } catch (e) {
         root.innerHTML = '<div class="empty-state"><strong>Nepodařilo se načíst účtenku.</strong><br/>Odkaz je neúplný nebo poškozený.</div>';
